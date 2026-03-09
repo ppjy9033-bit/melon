@@ -1,0 +1,265 @@
+@import url("https://jsdelivr.net");
+
+:root { 
+    --m-green: #00cd3c; 
+    --m-black: #0b0b0b; 
+    --m-dark: #161616; 
+    --m-border: rgba(255,255,255,0.08); 
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Pretendard', sans-serif; background-color: var(--m-black); color: #fff; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+li { list-style: none; }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+
+/* 1~2. 상단 및 네비바 */
+.top-header { padding: 30px 0 20px; }
+.util-menu { display: flex; justify-content: flex-end; gap: 15px; font-size: 13px; color: #a0a0a0; }
+.logo-center { justify-content: center; text-align: center; margin-top: -10px; }
+.logo-center a { letter-spacing: -2px; }
+
+.nav-bar { background: rgba(18,18,18,0.95); backdrop-filter: blur(15px); border-top: 1px solid var(--m-border); border-bottom: 1px solid var(--m-border); position: sticky; top: 0; z-index: 1000; }
+.nav-inner { display: flex; justify-content: space-between; align-items: center; height: 75px; position: relative; }
+.gnb { position: absolute; left: 50%; transform: translateX(-50%); }
+.main-menu { display: flex; gap: 40px; }
+.main-menu > li { position: relative; }
+.main-menu > li > a { font-size: 18px; font-weight: 600; line-height: 75px; }
+
+.sub-menu { position: absolute; top: 75px; left: 50%; transform: translateX(-50%) translateY(10px); background: rgba(22, 22, 22, 0.98); border: 1px solid var(--m-border); border-radius: 12px; padding: 10px 0; width: 140px; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 1001; }
+.main-menu > li:hover .sub-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.sub-menu li a { display: block; padding: 10px 20px; font-size: 14px; color: #bbb; text-align: center; }
+.sub-menu li a:hover { color: var(--m-green); background: rgba(255,255,255,0.05); }
+
+.sticky-logo { position: absolute; left: 50%; transform: translateX(-50%); font-size: 28px; font-weight: 800; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10; color: var(--m-green); }
+.nav-bar.scrolled .main-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+.nav-bar.scrolled .sticky-logo { opacity: 1; visibility: visible; }
+
+.search-area { background: rgba(255,255,255,0.06); border: 1px solid #333; border-radius: 40px; padding: 8px 18px; display: flex; align-items: center; width: 260px; margin-left: auto; }
+.search-area input { background: none; border: none; color: #fff; outline: none; width: 100%; font-size: 14px; }
+.search-area button { background: none; border: none; color: var(--m-green); cursor: pointer; }
+
+.m-menu-btn {
+    display: none; /* 기본은 숨김 */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.m-menu-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #fff; /* 흰색 라인 */
+    transition: 0.3s;
+}
+
+/* 사이드바 디자인 */
+.m-sidebar {
+    position: fixed; top: 0; left: -300px; width: 280px; height: 100vh;
+    background: #111; z-index: 2000; transition: 0.4s ease;
+    padding: 40px 25px; border-right: 1px solid rgba(255,255,255,0.1);
+}
+.m-sidebar.active { left: 0; }
+
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; }
+.sidebar-header .logo { font-size: 24px; font-weight: 800; color: #00cd3c; }
+.sidebar-header .close-btn { background: none; border: none; color: #fff; font-size: 35px; cursor: pointer; line-height: 1; }
+
+.m-gnb li a { display: block; padding: 20px 0; font-size: 18px; font-weight: 600; color: #eee; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.m-gnb li a:hover { color: var(--m-green); }
+
+.m-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1999; display: none; opacity: 0; transition: 0.3s; }
+.m-overlay.active { display: block; opacity: 1; }
+
+/* [반응형 핵심 수정] */
+@media (max-width: 1024px) {
+    .m-menu-btn { display: flex; } /* 1024px 이하에서 강제 노출 */
+    .main-menu, .search-area { display: none; } /* PC 메뉴 숨김 */
+    
+    .nav-inner { 
+        justify-content: space-between; 
+        padding: 0 20px;
+    }
+    
+    /* 로고 중앙 배치 */
+    .sticky-logo { 
+        position: absolute; 
+        left: 50%; 
+        transform: translateX(-50%); 
+        opacity: 1; 
+        visibility: visible; 
+        font-size: 24px; 
+    }
+}
+
+/* 3. 배너 슬라이드 */
+.banner-container { 
+    position: relative; 
+    height: 450px; 
+    border-radius: 25px; 
+    overflow: hidden; 
+    background: #000; 
+    margin: 40px 0; 
+}
+
+.banner-slide { 
+    position: absolute; 
+    inset: 0; 
+    padding: 80px; 
+    opacity: 0; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    z-index: 1;
+    transition: opacity 1s ease, transform 5s ease-out;
+    transform: scale(1); 
+}
+
+.banner-slide.active { 
+    opacity: 1; 
+    z-index: 2; 
+    transform: scale(1.05); 
+}
+
+/* 텍스트 공통 기본값 */
+.banner-slide .slide-content > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease-out;
+}
+
+/* 활성화 시 공통 등장 */
+.banner-slide.active .slide-content > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 개별 스타일 및 시간차(Delay) */
+.tag { color: var(--m-green); font-weight: 700; font-size: 15px; } 
+.banner-slide.active .tag { transition-delay: 0.2s; }
+
+h2 { font-size: 40px; line-height: 1.5; margin: 25px 0; font-weight: 700; } 
+.banner-slide.active h2 { transition-delay: 0.4s; }
+
+.btn-link { 
+    background: var(--m-green); color: #000; padding: 14px 35px; 
+    border-radius: 30px; font-weight: 700; width: fit-content; display: inline-block;
+}
+.banner-slide.active .btn-link { transition-delay: 0.6s; }
+
+
+/* 4. 차트 레이아웃 안정화 */
+.mid-section { display: grid; grid-template-columns: 1.6fr 1fr; gap: 50px; margin-top: 60px; align-items: start; }
+.sec-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid #333; padding-bottom: 15px; }
+.more-view-btn { background: rgba(255,255,255,0.03); border: 1px solid #333; color: #999; padding: 7px 16px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: 0.3s; }
+.more-view-btn:hover { background: rgba(255,255,255,0.1); border-color: var(--m-green); color: #fff; }
+
+.chart-frame { overflow: hidden; max-height: 350px; transition: max-height 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+.chart-frame.expanded { max-height: 1200px; }
+.chart-inner { position: relative; min-height: 350px; }
+
+.chart-group { display: flex; flex-direction: column; gap: 15px; width: 100%; transition: 0.6s ease; opacity: 0; visibility: hidden; }
+.chart-group.rolling { position: absolute; top: 0; left: 0; }
+.chart-group.active { opacity: 1; visibility: visible; z-index: 5; }
+.chart-frame.expanded .chart-group.rolling { position: relative; opacity: 1; visibility: visible; margin-bottom: 15px; top: auto; left: auto; }
+
+.rank-item { display: flex; align-items: center; padding: 18px 22px; background: var(--m-dark); border-radius: 12px; border: 1px solid var(--m-border); }
+.rank-num { font-size: 22px; font-weight: 800; color: var(--m-green); width: 50px; }
+.rank-thumb {
+    width: 64px;
+    height: 64px;
+    background: #222;
+    border-radius: 8px;
+    margin-right: 20px;
+    overflow: hidden; 
+}
+
+.rank-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.notice-list li { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #1a1a1a; font-size: 15px; }
+
+/* 5. [복구] 플레이리스트 섹션 디자인 */
+.playlist-section { margin: 80px 0; overflow: hidden; }
+
+.playlist-wrapper { 
+    display: flex; /* 가로 정렬 */
+    gap: 25px; 
+    overflow-x: auto; /* 가로 스크롤 허용 */
+    padding: 10px 0 40px; 
+    cursor: grab; /* 잡을 수 있는 모양의 커서 */
+    -webkit-overflow-scrolling: touch; /* 모바일 부드러운 스크롤 */
+}
+
+/* 스크롤바 숨기기 (디자인용) */
+.playlist-wrapper::-webkit-scrollbar { display: none; }
+.playlist-wrapper { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* 아이템이 줄어들지 않도록 설정 */
+.album-item { 
+    flex: 0 0 230px; /* 너비를 230px로 고정하고 절대 줄어들지 않음 */
+    user-select: none; /* 드래그 시 텍스트 선택 방지 */
+}
+
+.album-item .thumb { 
+    width: 100%; 
+    aspect-ratio: 1/1; 
+    background: linear-gradient(145deg, #222, #111); 
+    border-radius: 15px; 
+    margin-bottom: 15px; 
+    border: 1px solid var(--m-border); 
+    pointer-events: none; /* 이미지 드래그 방해 금지 */
+    overflow: hidden;
+}
+
+.album-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.album-item p { font-size: 16px; font-weight: 500; color: #eee; text-align: center; }
+
+/* 6. 푸터 디자인 */
+.footer { 
+    background: #080808; padding: 80px 0 50px; 
+    border-top: 1px solid var(--m-border); 
+    color: #666; margin-top: 100px; 
+}
+.footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 40px; border-bottom: 1px solid #1a1a1a; margin-bottom: 40px; }
+.f-nav { display: flex; gap: 30px; font-size: 14px; }
+.f-nav .bold { color: #aaa; font-weight: 700; }
+.f-social-group { display: flex; gap: 15px; }
+.circle-btn { 
+    width: 45px; height: 45px; background: #fff; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; 
+    transition: 0.3s;
+    overflow: hidden;
+}
+#circle-btn1 { background-color: #1778F2; }
+#circle-btn2 { background-color: #FF0033; }
+
+.circle-btn img {
+    width: 60%;
+    height: auto;
+    object-fit: contain;
+}
+
+.circle-btn:hover { 
+    background: var(--m-green); 
+}
+#circle-btn1:hover { background: var(--m-green) }
+#circle-btn2:hover { background: var(--m-green) }
+
+.footer-bottom { font-size: 13px; text-align: left; }

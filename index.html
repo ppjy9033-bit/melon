@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melon Premium Edition</title>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/xeicon@2.3.3/xeicon.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-header" id="top-header">
+        <div class="container top-inner">
+            <div class="util-menu">
+                <a href="#">로그인</a> <a href="#">회원가입</a> <a href="#">이벤트</a>
+            </div>
+            <h1 class="logo-center"><a href="#"><img src="img/Melon_logo.png" alt="logo"></a></h1>
+        </div>
+    </div>
+
+    <header class="nav-bar" id="nav-bar">
+        <div class="container nav-inner">
+            <button type="button" class="m-menu-btn" id="m-menu-open">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="sticky-logo" id="sticky-logo">Melon</div>
+
+            <nav class="gnb">
+                <ul class="main-menu" id="main-menu">
+                    <li>
+                        <a href="#">멜론차트</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">TOP100</a></li>
+                            <li><a href="#">실시간</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">최신음악</a></li>
+                    <li><a href="#">장르음악</a></li>
+                    <li><a href="#">멜론DJ</a></li>
+                </ul>
+            </nav>
+            <div class="search-area">
+                <input type="text" placeholder="검색어를 입력하세요">
+                <button type="button"><i class="xi-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="m-sidebar" id="m-sidebar">
+        <div class="sidebar-header">
+            <div class="logo">Melon</div>
+            <button type="button" class="close-btn" id="m-menu-close">&times;</button>
+        </div>
+        <ul class="m-gnb">
+            <li><a href="#">멜론차트</a></li>
+            <li><a href="#">최신음악</a></li>
+            <li><a href="#">장르음악</a></li>
+            <li><a href="#">멜론DJ</a></li>
+        </ul>
+    </div>
+    <div class="m-overlay" id="m-overlay"></div>
+
+    <main class="content container">
+        <!-- 배너 -->
+        <section class="banner-container">
+            <div class="banner-slide active" style="background: url('img/banner1.jpg');">
+                <div class="slide-content">
+                    <span class="tag">HOT ISSUE</span>
+                    <h2>음악으로 하나 되는 순간,<br>Melon Music Awards</h2>
+                    <a href="#" class="btn-link">자세히 보기</a>
+                </div>
+            </div>
+            <div class="banner-slide" style="background: url('img/banner2.jpg');">
+                <div class="slide-content">
+                    <span class="tag">NEW RELEASE</span>
+                    <h2>지금 가장 핫한 아티스트의<br>신곡을 만나보세요</h2>
+                    <a href="#" class="btn-link">신곡 듣기</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 차트 & 공지사항 -->
+        <section class="mid-section">
+            <div class="chart-container">
+                <div class="sec-title">
+                    <h3>실시간 TOP 9</h3>
+                    <button type="button" class="more-view-btn" id="view-all-btn">전체보기 <i class="xi-angle-down"></i></button>
+                </div>
+                <div class="chart-frame" id="chart-frame">
+                    <div class="chart-inner">
+                        <div class="chart-group rolling active">
+                            <div class="rank-item"><span class="rank-num">1</span><div class="rank-thumb"><img src="img/mus1.jpg" alt="Love wins all"></div><div class="rank-info"><strong>Love wins all</strong><p>아이유</p></div></div>
+                            <div class="rank-item"><span class="rank-num">2</span><div class="rank-thumb"><img src="img/mus2.jpg" alt="To. X"></div><div class="rank-info"><strong>To. X</strong><p>태연</p></div></div>
+                            <div class="rank-item"><span class="rank-num">3</span><div class="rank-thumb"><img src="img/mus3.jpg" alt="Love 119"></div><div class="rank-info"><strong>Love 119</strong><p>RIIZE</p></div></div>
+                        </div>
+                        <div class="chart-group rolling">
+                            <div class="rank-item"><span class="rank-num">4</span><div class="rank-thumb"><img src="img/mus4.jpg" alt="Perfect Night"></div><div class="rank-info"><strong>Perfect Night</strong><p>르세라핌</p></div></div>
+                            <div class="rank-item"><span class="rank-num">5</span><div class="rank-thumb"><img src="img/mus5.jpg" alt="Drama"></div><div class="rank-info"><strong>Drama</strong><p>에스파</p></div></div>
+                            <div class="rank-item"><span class="rank-num">6</span><div class="rank-thumb"><img src="img/mus6.jpg" alt="EASY"></div><div class="rank-info"><strong>EASY</strong><p>르세라핌</p></div></div>
+                        </div>
+                        <div class="chart-group rolling">
+                            <div class="rank-item"><span class="rank-num">7</span><div class="rank-thumb"><img src="img/mus7.jpg" alt="Ditto"></div><div class="rank-info"><strong>Ditto</strong><p>뉴진스</p></div></div>
+                            <div class="rank-item"><span class="rank-num">8</span><div class="rank-thumb"><img src="img/mus8.jpg" alt="Hype Boy"></div><div class="rank-info"><strong>Hype Boy</strong><p>뉴진스</p></div></div>
+                            <div class="rank-item"><span class="rank-num">9</span><div class="rank-thumb"><img src="img/mus9.jpg" alt="Baddie"></div><div class="rank-info"><strong>Baddie</strong><p>아이브</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="notice-container">
+                <div class="sec-title"><h3>공지사항</h3></div>
+                <ul class="notice-list">
+                    <li><a href="#">[안내] 멜론 캐시 점검 공지</a><span>03.06</span></li>
+                    <li><a href="#">[공지] 서비스 약관 개정 안내</a><span>03.02</span></li>
+                    <li><a href="#">[이벤트] MMA 투표 인증 발표</a><span>02.28</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 플레이리스트 섹션 -->
+        <section class="playlist-section">
+            <div class="sec-title"><h3>오늘의 추천 플레이리스트</h3></div>
+            <div class="playlist-wrapper" id="playlist-slider">
+                <div class="album-item"><div class="thumb"><img src="img/play1.jpg" alt="새벽 감성 팝송" class="album-img"></div><p>새벽 감성 팝송</p></div>
+                <div class="album-item"><div class="thumb"><img src="img/play2.jpg" alt="노동요: 집중력 최고" class="album-img"></div><p>노동요: 집중력 최고</p></div>
+                <div class="album-item"><div class="thumb"><img src="img/play3.png" alt="비오는 날 듣는 재즈" class="album-img"></div><p>비오는 날 듣는 재즈</p></div>
+                <div class="album-item"><div class="thumb"><img src="img/play4.jpg" alt="드라이브 명곡" class="album-img"></div><p>드라이브 명곡</p></div>
+                <div class="album-item"><div class="thumb"><img src="img/play5.jpg" alt="신나는 EDM" class="album-img"></div><p>신나는 EDM</p></div>
+                <div class="album-item"><div class="thumb"><img src="img/play6.jpg" alt="여행: 플리" class="album-img"></div><p>여행: 플리</p></div>
+                <div class="album-item"><div class="thumb"><img src="img/play7.jpg" alt="봄 맞이 플리" class="album-img"></div><p>봄 맞이 플리</p></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 섹션 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <ul class="f-nav">
+                    <li><a href="#">멜론소개</a></li>
+                    <li><a href="#">이용약관</a></li>
+                    <li><a href="#" class="bold">개인정보처리방침</a></li>
+                    <li><a href="#">고객센터</a></li>
+                </ul>
+                <div class="f-social-group">
+                    <a href="#" id="circle-btn1" class="circle-btn"><img src="img/icn1.jpg" alt="facebook"></a>
+                    <a href="#" class="circle-btn"><img src="img/icn2.png" alt="instagram"></i></a>
+                    <a href="#" id="circle-btn2" class="circle-btn"><img src="img/icn3.png" alt="youtube"></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright © 2024 Kakao Entertainment Corp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
